@@ -1,0 +1,12 @@
+# Core dependencies for the Quantum Learning Course
+qiskit
+qiskit-aer
+qiskit-ibm-runtime
+pennylane
+torch
+fastapi
+uvicorn
+matplotlib
+numpy
+jupyter
+jupytext

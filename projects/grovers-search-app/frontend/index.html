@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quantum Recipe Finder</title>
+    <style>
+        body { font-family: system-ui; max-width: 600px; margin: 40px auto; padding: 20px; }
+        input, button { padding: 10px; margin: 5px; }
+        .result { background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Quantum Recipe Finder</h1>
+    <p>Powered by Grover's Algorithm (Demo)</p>
+    
+    <input id="ingredients" placeholder="Enter ingredients (e.g. pasta, tofu)" style="width: 300px;">
+    <select id="diet">
+        <option value="any">Any</option>
+        <option value="vegan">Vegan</option>
+    </select>
+    <button onclick="searchRecipes()">Search with Quantum</button>
+
+    <div id="results"></div>
+
+    <script>
+        async function searchRecipes() {
+            const ingredients = document.getElementById('ingredients').value.split(',').map(s => s.trim());
+            const diet = document.getElementById('diet').value;
+
+            const res = await fetch('http://localhost:8000/search', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ingredients, diet })
+            });
+
+            const data = await res.json();
+            const container = document.getElementById('results');
+            container.innerHTML = `<h3>Results (Method: ${data.method})</h3>`;
+
+            data.results.forEach(r => {
+                const div = document.createElement('div');
+                div.className = 'result';
+                div.innerHTML = `<strong>${r.name}</strong><br>Tags: ${r.tags.join(', ')}`;
+                container.appendChild(div);
+            });
+        }
+    </script>
+</body>
+</html>
